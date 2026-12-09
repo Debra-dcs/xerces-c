@@ -117,7 +117,9 @@ before_build:
   - 'FOR /F "tokens=* USEBACKQ" %%F IN (`C:\cygwin64\bin\cygpath -u %AV_XERCES_INSTALL%`) DO SET AV_XERCES_CYG_INSTALL=%%F'
   - 'if NOT EXIST "%AV_XERCES_DOWNLOAD%\" mkdir %AV_XERCES_DOWNLOAD%'
   - 'if NOT EXIST "%AV_XERCES_TOOLS%\" mkdir %AV_XERCES_TOOLS%'
-  - 'if %compiler%==cygwin C:\Cygwin64\setup-x86_64 -q -R C:\Cygwin64 -s http://cygwin.mirror.constant.com -l %AV_XERCES_DOWNLOAD%\cygwin -P libcurl-devel,cmake'
+  - 'if %compiler%==cygwin appveyor DownloadFile https://cygwin.com/setup-x86_64.exe -FileName %AV_XERCES_DOWNLOAD%\cygwin-setup-x86_64.exe'
+  - 'if %compiler%==cygwin %AV_XERCES_DOWNLOAD%\cygwin-setup-x86_64.exe -q -g -R C:\Cygwin64 -s http://cygwin.mirror.constant.com -l %AV_XERCES_DOWNLOAD%\cygwin -P libcurl-devel,cmake'
+  - 'if %compiler%==cygwin if NOT EXIST C:\Cygwin64\share mklink /J C:\Cygwin64\share C:\Cygwin64\usr\share'
   - if [%msgloader%] == [icu] set AV_ICU_BUILD=true
   - if [%transcoder%] == [icu] set AV_ICU_BUILD=true
   - 'if EXIST "%AV_PROJECTS%\icu" set AV_ICU_BUILD=false'
